@@ -140,6 +140,7 @@ describe("Quotes API", () => {
 			expect(response1.status).toBe(200);
 			expect(await response1.text()).toBe("175.5");
 			expect(globalThis.fetch).toHaveBeenCalledOnce();
+			await waitOnExecutionContext(ctx);
 
 			// Second request - should hit cache
 			const request2 = new Request("http://localhost/api/quotes/MSFT");
@@ -206,6 +207,7 @@ describe("Quotes API", () => {
 			expect(response1.status).toBe(200);
 			expect(await response1.text()).toBe("100.5");
 			expect(globalThis.fetch).toHaveBeenCalledOnce();
+			await waitOnExecutionContext(ctx);
 
 			// Second request with different query params - should hit cache
 			const request2 = new Request(
@@ -488,6 +490,7 @@ describe("Quotes API", () => {
 				"https://app.example.com",
 			);
 			await response1.text();
+			await waitOnExecutionContext(ctx);
 
 			// Second request (cache hit) from a different allowed origin
 			const request2 = new Request("http://localhost/api/quotes/CORSCACHE", {
@@ -1132,6 +1135,7 @@ describe("Details API", () => {
 				`CACHED,Cached Fund,EUR,42,,${emptyMetaAndStatsTail}`,
 			);
 			expect(globalThis.fetch).toHaveBeenCalledOnce();
+			await waitOnExecutionContext(ctx);
 
 			const request2 = new Request("http://localhost/api/details/CACHED");
 			const response2 = await worker.fetch(request2, env, ctx);
@@ -1276,6 +1280,7 @@ describe("Details API", () => {
 				"https://app.example.com",
 			);
 			await response1.text();
+			await waitOnExecutionContext(ctx);
 
 			const request2 = new Request("http://localhost/api/details/CORSCACHE", {
 				headers: { Origin: "https://sheets.example.org" },
