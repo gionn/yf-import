@@ -16,9 +16,9 @@
 	"author": "Giovanni Toraldo <me@gionn.net>",
 	"license": "Apache-2.0",
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "^1.4.10",
-		"typescript": "^7.0.2",
+		"@cloudflare/vitest-plugin": "^1.13.2",
+		"typescript": "^7.1.2",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.152.0"
+		"wrangler": "^4.177.0"
 	}
 }
