@@ -66,3 +66,4 @@ Cloudflare Worker behind the `yf-import` service name. The route handler and sha
 - Live integration tests hit the Yahoo Finance API (tagged `{ timeout: 10000 }`) — use `it.skip` when offline
 - Tests create per-case `ExecutionContext` via `createExecutionContext()` and call `waitOnExecutionContext()` in afterEach
 - The Cache API is **not** reset between tests. Mocked unit tests therefore use throwaway symbols (e.g. `MOCK.MI`), and the live integration tests reserve real symbols (e.g. `VWCE.MI`) so a mocked cache entry can never satisfy a live assertion.
+- The worker writes to the cache in `ctx.waitUntil()`. A test that expects a cache hit must `await waitOnExecutionContext(ctx)` before the second request, otherwise it races the write.
